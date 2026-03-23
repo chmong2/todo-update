@@ -1,10 +1,11 @@
 # Todo Update Skill
 
-Claude Code용 커스텀 스킬로, Slack 메시지와 Notion 미팅 노트를 자동으로 수집하여 Notion Todo List를 업데이트합니다.
+Claude Code용 커스텀 스킬로, Slack 메시지, Gmail 이메일, Notion 미팅 노트를 자동으로 수집하여 Notion Todo List를 업데이트합니다.
 
 ## 기능
 
 - **Slack 메시지 수집**: 최근 3일간의 업무 관련 메시지에서 액션 아이템 추출
+- **Gmail 이메일 수집**: 최근 3일간의 업무 관련 이메일에서 액션 아이템 추출
 - **Notion 미팅 노트 분석**: 미팅 노트에서 팔로업 필요 항목 추출
 - **자동 Todo 생성**: 중복 방지 로직을 적용하여 Notion DB에 새로운 할일 항목 자동 생성
 - **출처 추적**: 각 Todo 항목에 생성 근거와 출처 정보 자동 기록
@@ -51,20 +52,24 @@ todo 업데이트해줘
 - **Notion DB URL**: 본인의 Notion Todo Database URL
 - **Notion data_source_id**: Notion DB의 고유 ID
 - **Slack user_id**: 본인의 Slack 사용자 ID
+- **Gmail 계정**: 본인의 Gmail/Google Workspace 이메일 주소
 
 ## 요구사항
 
 - Claude Code CLI
-- Notion MCP 서버 연결
-- Slack MCP 서버 연결
+- Claude 공식 커넥터 연결 (claude.ai에서 설정):
+  - **Notion 커넥터** — 데이터베이스 쿼리 및 페이지 생성
+  - **Slack 커넥터** — 메시지 검색 및 조회
+  - **Gmail 커넥터** — 이메일 검색 및 조회 (Google OAuth)
 
 ## 작동 방식
 
 1. 기존 Notion Todo 항목 조회 (완료/미완료 상태 파악)
 2. 최근 3일간 Slack 메시지 수집
-3. Notion 미팅 노트에서 액션 아이템 추출
-4. 중복 방지 로직 적용 후 신규 Todo 항목 생성
-5. 결과 요약 보고
+3. 최근 3일간 Gmail 이메일 수집
+4. Notion 미팅 노트에서 액션 아이템 추출
+5. 중복 방지 로직 적용 후 신규 Todo 항목 생성
+6. 결과 요약 보고
 
 ## 생성되는 Todo 항목 정보
 
